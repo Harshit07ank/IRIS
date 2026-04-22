@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-slate-950: #020617;
+  --color-slate-900: #0f172a;
+  
+  @keyframes scan-y {
+    0% { transform: translateY(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(450px); opacity: 0; }
+  }
+}
+
+@utility animate-scan-y {
+  animation: scan-y 3s linear infinite;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-950 text-slate-200 selection:bg-emerald-500/30;
+    overflow-x: hidden;
+  }
+
+  /* Custom Scrollbar for Hacker Aesthetic */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-emerald-500/10 rounded-full hover:bg-emerald-500/30 transition-colors;
+  }
+}
+
+/* Glassmorphism Utility */
+.glass-panel {
+  @apply bg-slate-900/40 backdrop-blur-xl border border-white/5 shadow-2xl;
+}
+
+/* Boot Sequence Animation */
+@keyframes flicker {
+  0% { opacity: 0.1; }
+  5% { opacity: 0.8; }
+  10% { opacity: 0.2; }
+  15% { opacity: 0.9; }
+  100% { opacity: 1; }
+}
+
+.boot-flicker {
+  animation: flicker 0.5s ease-out forwards;
+}
